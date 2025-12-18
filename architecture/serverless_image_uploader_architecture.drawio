@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0" version="29.2.7">
+  <diagram id="serverless-image-uploader" name="Serverless Image Uploader Architecture">
+    <mxGraphModel dx="2643" dy="1907" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="User / Client&#xa;(Browser / curl)" vertex="1">
+          <mxGeometry height="80" width="300" x="650" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="apigw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="API Gateway&#xa;GET /generate-upload-url" vertex="1">
+          <mxGeometry height="80" width="300" x="650" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Lambda&#xa;GenerateUploadURL" vertex="1">
+          <mxGeometry height="80" width="300" x="650" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Amazon S3 (Private Bucket)&#xa;uploads/ &amp; processed/" vertex="1">
+          <mxGeometry height="100" width="400" x="300" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Lambda&#xa;ImageProcessor (Pillow)" vertex="1">
+          <mxGeometry height="100" width="350" x="900" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="sns" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Amazon SNS&#xa;Email Notification" vertex="1">
+          <mxGeometry height="80" width="350" x="900" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="eventbridge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Amazon EventBridge&#xa;Scheduled Rule" vertex="1">
+          <mxGeometry height="80" width="400" x="300" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Lambda&#xa;CleanupOldImages" vertex="1">
+          <mxGeometry height="80" width="400" x="300" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="cw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="CloudWatch Logs" vertex="1">
+          <mxGeometry height="80" width="350" x="900" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;" target="apigw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="apigw" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;" target="lambda1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="lambda1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;" target="lambda2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="lambda2" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;" target="sns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="eventbridge" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;" target="lambda3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="lambda3" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
