@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Serverless Image Uploader Banner" />
+  <img src="architecture/banner.png" alt="Serverless Image Uploader Banner" />
 </p>
 
 <p align="center">
